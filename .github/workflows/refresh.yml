@@ -27,7 +27,7 @@ jobs:
           outputs: |
             raw/snake-light.svg?color_snake=#d9622b&color_dots=#efe9df,#f6d3bb,#eea77c,#e07a45,#b24a18
             raw/snake-dark.svg?color_snake=#f08a4b&color_dots=#1c1a17,#4a2a17,#7a3d1a,#b8561f,#f08a4b
-      - name: Frame the snake to match the README cards
+      - name: Frame the snake to match the README cards (plus a phone frame)
         run: python3 scripts/frame-snake.py --out dist raw/snake-light.svg raw/snake-dark.svg
       - uses: crazy-max/ghaction-github-pages@v5
         with:

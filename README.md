@@ -44,6 +44,8 @@
 
 <p>
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/toolbox-narrow-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/toolbox-narrow-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg">
     <img alt="Toolbox. Languages: TypeScript, Go, Rust, Python, C#. Frontend: React, Next.js, React Native. Backend and data: Node.js, Postgres, Supabase, SQLite. Infrastructure: Docker, Vercel. AI: Claude, MCP, agent orchestration. Games: Unity." src="assets/toolbox-light.svg" width="100%">
   </picture>
@@ -51,6 +53,8 @@
 
 <p>
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rembrandtreyes/rembrandtreyes/output/snake-narrow-dark.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/rembrandtreyes/rembrandtreyes/output/snake-narrow-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rembrandtreyes/rembrandtreyes/output/snake-dark.svg">
     <img alt="A year of my GitHub contributions, with a snake eating its way through them" src="https://raw.githubusercontent.com/rembrandtreyes/rembrandtreyes/output/snake-light.svg" width="100%">
   </picture>

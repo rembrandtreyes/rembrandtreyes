@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 216" width="340" height="216" role="img" aria-labelledby="t d">
+  <title id="t">Oras, in the workshop. The unbiased search engine for premium products. Quality signals, not ad spend.</title>
+  <desc id="d">A cut gem being drawn in ink on graph paper while a magnifying glass passes over it.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+    .star { animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    .ink { stroke-dasharray: 1; animation: ink 8s cubic-bezier(.45,0,.25,1) infinite backwards; }
+    @keyframes ink { 0% { stroke-dashoffset: 1; opacity: 0; } 3% { opacity: 1; } 35%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    .sweep { animation: sweep 6s ease-in-out infinite alternate; }
+    @keyframes sweep { from { transform: translateX(200px); } to { transform: translateX(286px); } }
+    .zoom { animation: zoom 6s ease-in-out infinite alternate; }
+    @keyframes zoom { from { transform: translate(-280px, -20px) scale(1.4); } to { transform: translate(-400.4px, -20px) scale(1.4); } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="card"><rect x="1" y="1" width="338" height="214" rx="16"/></clipPath><clipPath id="band"><rect width="340" height="92"/></clipPath><pattern id="minor" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5H12M.5 0V12" stroke="#ecd9c4" stroke-width=".6" fill="none"/></pattern><pattern id="major" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 .5H48M.5 0V48" stroke="#e2c4a6" stroke-width=".8" fill="none"/></pattern><clipPath id="lens"><circle cy="50" r="15.2"/></clipPath></defs>
+  <g clip-path="url(#card)">
+    <rect width="340" height="216" fill="#fcf7f1"/>
+    <g clip-path="url(#band)">
+<rect width="340" height="92" fill="#f8efe4"/>
+<rect width="340" height="92" fill="url(#minor)"/><rect width="340" height="92" fill="url(#major)"/>
+<g stroke="#c2502a" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ink" pathLength="1" d="M229 34H257L271 44L243 74L215 44Z" stroke-width="1.6" style="animation-delay:0s"/><path class="ink" pathLength="1" d="M215 44H271" stroke-width="1.1" style="animation-delay:0.3s"/><path class="ink" pathLength="1" d="M229 34L236 44L243 34L250 44L257 34" stroke-width="1.1" style="animation-delay:0.5s"/><path class="ink" pathLength="1" d="M236 44L243 74M250 44L243 74" stroke-width="1.1" style="animation-delay:0.6s"/></g>
+<g stroke="#c98a1a" stroke-width="1.2" stroke-linecap="round" fill="none"><path class="star" d="M277 17V27M272 22H282"/><path class="star" d="M203 66V74M199 70H207" style="animation-delay:-2s"/></g>
+<g class="sweep" transform="translate(256 0)"><g clip-path="url(#lens)"><rect x="-16" y="34" width="32" height="32" fill="#f8efe4"/><g class="zoom" transform="translate(-358.4 -20) scale(1.4)"><rect x="180" y="30" width="130" height="40" fill="url(#minor)"/><rect x="180" y="30" width="130" height="40" fill="url(#major)"/><g stroke="#c2502a" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ink" pathLength="1" d="M229 34H257L271 44L243 74L215 44Z" stroke-width="1.6" style="animation-delay:0s"/><path class="ink" pathLength="1" d="M215 44H271" stroke-width="1.1" style="animation-delay:0.3s"/><path class="ink" pathLength="1" d="M229 34L236 44L243 34L250 44L257 34" stroke-width="1.1" style="animation-delay:0.5s"/><path class="ink" pathLength="1" d="M236 44L243 74M250 44L243 74" stroke-width="1.1" style="animation-delay:0.6s"/></g></g></g><path d="M-16 50a16 16 0 1 0 32 0a16 16 0 1 0 -32 0" stroke="#24180f" stroke-opacity=".75" stroke-width="1.6" fill="none"/><path d="M11.3 61.3L21 71" stroke="#24180f" stroke-width="3.2" stroke-linecap="round"/><path d="M-10 45A11 11 0 0 1 -4 39.5" stroke="#74574a" stroke-opacity=".5" stroke-linecap="round" fill="none"/></g>
+<text class="mono" x="24" y="41" font-size="9" letter-spacing="1.2" fill="#74574a"><tspan x="24" dy="0">QUALITY SIGNALS,</tspan><tspan x="24" dy="13">NOT AD SPEND</tspan></text>
+    </g>
+    <path d="M0 92H340" stroke="#ead9c6" stroke-dasharray="5 4"/>
+  </g>
+  <rect x="1" y="1" width="338" height="214" rx="16" fill="none" stroke="#ead9c6" stroke-dasharray="5 4"/>
+
+  <text class="serif" x="23" y="129" font-size="25" fill="#24180f">Oras</text>
+  <text class="serif" x="24" y="153" font-size="15" fill="#74574a"><tspan x="24" dy="0">The unbiased search engine</tspan><tspan x="24" dy="19">for premium products.</tspan></text>
+  <g class="mono" font-size="11" letter-spacing="1.4">
+    <circle class="pulse" cx="27.5" cy="193.5" r="3.5" fill="#c98a1a"/><circle cx="27.5" cy="193.5" r="3.5" fill="#c98a1a"/>
+    <text x="37" y="197" fill="#74574a">IN PROGRESS</text>
+    <text x="316" y="197" text-anchor="end" fill="#74574a" letter-spacing="1.4">FIG. 03</text>
+  </g>
+</svg>

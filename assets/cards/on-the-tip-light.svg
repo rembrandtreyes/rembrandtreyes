@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 256" width="340" height="256" role="img" aria-labelledby="t d">
+  <title id="t">On the Tip. The word’s on the tip of your tongue. A daily game built to summon it. Live on iOS, in the App Store.</title>
+  <desc id="d">Letter tiles spell MES and a blinking caret waits in the last tile, over a mesa at sunset, until the A arrives.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+    .warm { animation: warm 9s ease-in-out infinite alternate; }
+    @keyframes warm { from { opacity: .6; } to { opacity: 1; } }
+    .star { animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    .bar { transform-box: fill-box; transform-origin: center; animation: eq 1.5s ease-in-out infinite alternate; }
+    @keyframes eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+    .tile { animation: rise 1s cubic-bezier(.2,.7,.2,1) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+    .halo { animation: breathe 2.4s ease-in-out infinite alternate; }
+    @keyframes breathe { from { opacity: .25; } to { opacity: .8; } }
+    .caret { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .waiting { animation: waiting 7s infinite; }
+    @keyframes waiting { 0%, 58% { opacity: 1; } 60%, 92% { opacity: 0; } 94%, 100% { opacity: 1; } }
+    .summon { opacity: 0; animation: summon 7s infinite; }
+    @keyframes summon { 0%, 58% { opacity: 0; transform: translateY(3px); } 62%, 90% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; } }
+    .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+    @keyframes grow { from { transform: scaleY(0); } }
+    .drop { animation: fall 5s cubic-bezier(.55,0,1,.45) infinite; }
+    @keyframes fall { 0% { opacity: 0; transform: none; } 6% { opacity: 1; } 30% { opacity: 1; transform: translateY(62px); } 32%, 100% { opacity: 0; transform: translateY(64px); } }
+    .ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ripple 5s ease-out infinite; }
+    .ripple.late { animation-delay: .35s; }
+    @keyframes ripple { 0%, 30% { opacity: 0; transform: scale(.3); } 32% { opacity: .9; } 70%, 100% { opacity: 0; transform: scale(3.2); } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="card"><rect x="1" y="1" width="338" height="254" rx="16"/></clipPath><clipPath id="vignette"><rect width="340" height="132"/></clipPath><linearGradient id="sky" x1="0" y1="0" x2="0" y2="121" gradientUnits="userSpaceOnUse"><stop offset="0.0" stop-color="#edeff3"/><stop offset="0.48" stop-color="#f8f0e6"/><stop offset="0.8" stop-color="#f8dbbf"/><stop offset="1.0" stop-color="#f2b68c"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffc48a" stop-opacity="0.8"/><stop offset="0.5" stop-color="#ffc48a" stop-opacity="0.28"/><stop offset="1" stop-color="#ffc48a" stop-opacity="0"/></radialGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff6e6"/><stop offset="0.7" stop-color="#fff6e6"/><stop offset="1" stop-color="#f9a862"/></radialGradient><linearGradient id="rk-spire" x1="0" y1="88" x2="0" y2="121" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e07a4a"/><stop offset="0.55" stop-color="#d8673a"/><stop offset="1" stop-color="#b9492a"/></linearGradient><clipPath id="c-spire"><path d="M6 121L18 106L24 101L28 90L32 88L36 94L40 105L54 112L70 121Z"/></clipPath><linearGradient id="sh-spire" x1="70" y1="0" x2="6" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#86301b" stop-opacity="0"/><stop offset="1" stop-color="#86301b" stop-opacity="0.5"/></linearGradient><linearGradient id="rk-mesa" x1="0" y1="86" x2="0" y2="121" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e07a4a"/><stop offset="0.55" stop-color="#d8673a"/><stop offset="1" stop-color="#b9492a"/></linearGradient><clipPath id="c-mesa"><path d="M130 121L140 110L148 106L152 94L158 90L164 86L238 86L244 90L250 97L256 109L272 114L296 121Z"/></clipPath><linearGradient id="sh-mesa" x1="130" y1="0" x2="296" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#86301b" stop-opacity="0"/><stop offset="1" stop-color="#86301b" stop-opacity="0.5"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <g clip-path="url(#card)">
+    <rect width="340" height="256" fill="#fcf7f1"/>
+    <g clip-path="url(#vignette)">
+<rect width="340" height="132" fill="url(#sky)"/>
+<ellipse class="warm" cx="92" cy="121" rx="190" ry="78" fill="url(#glow)"/>
+<circle cx="92" cy="115" r="11" fill="url(#sun)"/>
+<path d="M-4 110.1L22 110.2L48 110L74 105.9L100 108.5L126 107.6L152 108.2L178 106.2L204 106.5L230 107.7L256 106.6L282 107.8L308 105.6L334 105.9L344 109.1L344 132L-4 132Z" fill="#ebbda2" opacity=".9"/>
+<path d="M-4 114.7L16 115.1L36 115.9L56 114.4L76 113.2L96 116.1L116 115.4L136 115.6L156 115.5L176 116.9L196 114.5L216 116L236 114.5L256 115.3L276 115.6L296 114.3L316 113.3L336 114.9L344 115.9L344 132L-4 132Z" fill="#df9f80"/>
+<path d="M6 121L18 106L24 101L28 90L32 88L36 94L40 105L54 112L70 121Z" fill="url(#rk-spire)"/><g clip-path="url(#c-spire)"><g stroke="#c04f2c" stroke-width=".8" stroke-opacity=".55" fill="none"><path d="M2 94.3L14 94.5L26 94L38 94L50 94.2L62 94.7L74 94"/><path d="M2 98.8L14 98.7L26 99L38 99.3L50 99.6L62 99.1L74 99.1"/><path d="M2 104.5L14 105.1L26 104.8L38 104.5L50 104.3L62 105.1L74 105"/><path d="M2 111.9L14 112.2L26 112.7L38 112.3L50 112.7L62 111.8L74 112.7"/><path d="M2 116.8L14 116.3L26 117.2L38 117.1L50 117.4L62 117.2L74 117.4"/></g><path d="M6 121L18 106L24 101L28 90L32 88L36 94L40 105L54 112L70 121Z" fill="url(#sh-spire)"/><path d="M18 106L24 101L28 90L32 88L36 94L40 105L54 112" stroke="#ffd7a3" stroke-width="2.2" stroke-opacity=".7" fill="none"/></g>
+<path d="M130 121L140 110L148 106L152 94L158 90L164 86L238 86L244 90L250 97L256 109L272 114L296 121Z" fill="url(#rk-mesa)"/><g clip-path="url(#c-mesa)"><g stroke="#c04f2c" stroke-width=".8" stroke-opacity=".55" fill="none"><path d="M126 94.3L138 93.8L150 94.5L162 93.8L174 93.6L186 93.4L198 93.9L210 93.6L222 94.5L234 94.5L246 93.6L258 93.5L270 94L282 93.6L294 94L300 94.3"/><path d="M126 99.2L138 99.8L150 99.3L162 99.1L174 99.8L186 99.7L198 99.8L210 99.6L222 99.2L234 99.6L246 99.7L258 99.5L270 99L282 99.1L294 99.2L300 99.7"/><path d="M126 105.8L138 106.2L150 105.3L162 105.9L174 105.6L186 105.9L198 106.2L210 105.5L222 106.3L234 105.3L246 105.9L258 105.8L270 105.5L282 105.9L294 105.8L300 105.7"/><path d="M126 112.2L138 112.7L150 113.1L162 112.4L174 113.2L186 112.4L198 113L210 112.4L222 112.7L234 112.7L246 112.3L258 113L270 112.8L282 113L294 112.8L300 112.9"/><path d="M126 118.9L138 119.6L150 118.6L162 119.6L174 119.6L186 119.1L198 119.5L210 119.4L222 119.3L234 118.9L246 118.9L258 119L270 118.9L282 119.7L294 119L300 119"/></g><path d="M130 121L140 110L148 106L152 94L158 90L164 86L238 86L244 90L250 97L256 109L272 114L296 121Z" fill="url(#sh-mesa)"/><path d="M140 110L148 106L152 94L158 90L164 86L238 86L244 90L250 97L256 109L272 114" stroke="#ffd7a3" stroke-width="2.2" stroke-opacity=".7" fill="none"/></g>
+<path d="M-4 123.8L26 122.9L56 123.1L86 122.4L116 122.5L146 122L176 122.3L206 122.4L236 123.8L266 123L296 122.1L326 122.9L344 122.1L344 132L-4 132Z" fill="#4a2a1c"/><path d="M-4 123.8L26 122.9L56 123.1L86 122.4L116 122.5L146 122L176 122.3L206 122.4L236 123.8L266 123L296 122.1L326 122.9L344 122.1" stroke="#d08452" stroke-opacity=".5" fill="none"/><path d="M312 124V92M312 107H308.5Q304.2 107 304.2 102.7V98.2M312 111.1H316Q321 111.1 321 106.1V100.9" stroke="#2f3320" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g class="tile" style="animation-delay:0.1s"><rect x="86" y="26" width="36" height="36" rx="6" fill="#fffaf3" fill-opacity="0.92" stroke="#e4cdb6"/><text class="serif" x="104" y="51" font-size="21" text-anchor="middle" fill="#24180f">M</text></g><g class="tile" style="animation-delay:0.3s"><rect x="130" y="26" width="36" height="36" rx="6" fill="#fffaf3" fill-opacity="0.92" stroke="#e4cdb6"/><text class="serif" x="148" y="51" font-size="21" text-anchor="middle" fill="#24180f">E</text></g><g class="tile" style="animation-delay:0.4s"><rect x="174" y="26" width="36" height="36" rx="6" fill="#fffaf3" fill-opacity="0.92" stroke="#e4cdb6"/><text class="serif" x="192" y="51" font-size="21" text-anchor="middle" fill="#24180f">S</text></g><g class="tile" style="animation-delay:0.5s"><rect class="halo" x="216" y="24" width="40" height="40" rx="8" opacity=".5" fill="#c2502a" filter="url(#soft)"/><rect x="218" y="26" width="36" height="36" rx="6" fill="#fffaf3" stroke="#c2502a" stroke-width="1.4"/><g class="waiting"><path class="caret" d="M236 35V53" stroke="#c2502a" stroke-width="1.6" stroke-linecap="round"/></g><text class="serif summon" x="236" y="51" font-size="21" text-anchor="middle" fill="#c2502a">A</text></g>
+    </g>
+    <path d="M0 132H340" stroke="#ead9c6"/>
+  </g>
+  <rect x="1" y="1" width="338" height="254" rx="16" fill="none" stroke="#ead9c6"/>
+
+  <text class="serif" x="23" y="169" font-size="25" fill="#24180f">On the Tip</text>
+  <text class="serif" x="24" y="193" font-size="15" fill="#74574a"><tspan x="24" dy="0">The word’s on the tip of your tongue.</tspan><tspan x="24" dy="19">A daily game built to summon it.</tspan></text>
+  <g class="mono" font-size="11" letter-spacing="1.4">
+    <circle class="pulse" cx="27.5" cy="233.5" r="3.5" fill="#3c8c5a"/>
+    <circle cx="27.5" cy="233.5" r="3.5" fill="#3c8c5a"/>
+    <text x="37" y="237" fill="#74574a">LIVE ON iOS</text>
+    <text x="316" y="237" text-anchor="end" fill="#c2502a" letter-spacing=".4">App Store →</text>
+  </g>
+</svg>

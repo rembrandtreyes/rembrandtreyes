@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 256" width="340" height="256" role="img" aria-labelledby="t d">
+  <title id="t">On the Tip. The word’s on the tip of your tongue. A daily game built to summon it. Live on iOS, in the App Store.</title>
+  <desc id="d">Letter tiles spell MES and a blinking caret waits in the last tile, over a mesa at sunset, until the A arrives.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+    .warm { animation: warm 9s ease-in-out infinite alternate; }
+    @keyframes warm { from { opacity: .6; } to { opacity: 1; } }
+    .star { animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    .bar { transform-box: fill-box; transform-origin: center; animation: eq 1.5s ease-in-out infinite alternate; }
+    @keyframes eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+    .tile { animation: rise 1s cubic-bezier(.2,.7,.2,1) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+    .halo { animation: breathe 2.4s ease-in-out infinite alternate; }
+    @keyframes breathe { from { opacity: .25; } to { opacity: .8; } }
+    .caret { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .waiting { animation: waiting 7s infinite; }
+    @keyframes waiting { 0%, 58% { opacity: 1; } 60%, 92% { opacity: 0; } 94%, 100% { opacity: 1; } }
+    .summon { opacity: 0; animation: summon 7s infinite; }
+    @keyframes summon { 0%, 58% { opacity: 0; transform: translateY(3px); } 62%, 90% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; } }
+    .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+    @keyframes grow { from { transform: scaleY(0); } }
+    .drop { animation: fall 5s cubic-bezier(.55,0,1,.45) infinite; }
+    @keyframes fall { 0% { opacity: 0; transform: none; } 6% { opacity: 1; } 30% { opacity: 1; transform: translateY(62px); } 32%, 100% { opacity: 0; transform: translateY(64px); } }
+    .ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ripple 5s ease-out infinite; }
+    .ripple.late { animation-delay: .35s; }
+    @keyframes ripple { 0%, 30% { opacity: 0; transform: scale(.3); } 32% { opacity: .9; } 70%, 100% { opacity: 0; transform: scale(3.2); } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="card"><rect x="1" y="1" width="338" height="254" rx="16"/></clipPath><clipPath id="vignette"><rect width="340" height="132"/></clipPath><linearGradient id="sky" x1="0" y1="0" x2="0" y2="121" gradientUnits="userSpaceOnUse"><stop offset="0.0" stop-color="#09090f"/><stop offset="0.453" stop-color="#141227"/><stop offset="0.733" stop-color="#2b1833"/><stop offset="0.893" stop-color="#5c2430"/><stop offset="1.0" stop-color="#a7452a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#f2743a" stop-opacity="0.55"/><stop offset="0.5" stop-color="#f2743a" stop-opacity="0.19"/><stop offset="1" stop-color="#f2743a" stop-opacity="0"/></radialGradient><radialGradient id="sun"><stop offset="0" stop-color="#ffdcb0"/><stop offset="0.7" stop-color="#ffdcb0"/><stop offset="1" stop-color="#f27a3c"/></radialGradient><linearGradient id="rk-spire" x1="0" y1="88" x2="0" y2="121" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#983d25"/><stop offset="0.55" stop-color="#8a3420"/><stop offset="1" stop-color="#652416"/></linearGradient><clipPath id="c-spire"><path d="M6 121L18 106L24 101L28 90L32 88L36 94L40 105L54 112L70 121Z"/></clipPath><linearGradient id="sh-spire" x1="70" y1="0" x2="6" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#160806" stop-opacity="0"/><stop offset="1" stop-color="#160806" stop-opacity="0.62"/></linearGradient><linearGradient id="rk-mesa" x1="0" y1="86" x2="0" y2="121" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#983d25"/><stop offset="0.55" stop-color="#8a3420"/><stop offset="1" stop-color="#652416"/></linearGradient><clipPath id="c-mesa"><path d="M130 121L140 110L148 106L152 94L158 90L164 86L238 86L244 90L250 97L256 109L272 114L296 121Z"/></clipPath><linearGradient id="sh-mesa" x1="130" y1="0" x2="296" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#160806" stop-opacity="0"/><stop offset="1" stop-color="#160806" stop-opacity="0.62"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <g clip-path="url(#card)">
+    <rect width="340" height="256" fill="#0e0c11"/>
+    <g clip-path="url(#vignette)">
+<rect width="340" height="132" fill="url(#sky)"/>
+<g fill="#fff" fill-opacity=".75"><circle class="star" cx="307.7" cy="59.1" r="0.9" style="animation-delay:-0.3s"/><circle class="star" cx="199.8" cy="29.7" r="0.7" style="animation-delay:-0.5s"/><circle class="star" cx="70.2" cy="30.9" r="0.6" style="animation-delay:-1.8s"/><circle class="star" cx="16" cy="10.8" r="0.8" style="animation-delay:-1.7s"/><circle class="star" cx="174.1" cy="47.1" r="0.6" style="animation-delay:-0.2s"/><circle class="star" cx="261.7" cy="39" r="0.8" style="animation-delay:-2.5s"/><circle class="star" cx="322.5" cy="26.3" r="0.9" style="animation-delay:-1.5s"/><circle class="star" cx="193.3" cy="43" r="0.6" style="animation-delay:-0.3s"/><circle class="star" cx="161.6" cy="46.2" r="0.8" style="animation-delay:-1.8s"/><circle class="star" cx="216.1" cy="16.2" r="0.5" style="animation-delay:-1.3s"/><circle class="star" cx="272.3" cy="17" r="0.5" style="animation-delay:-0.4s"/><circle class="star" cx="20.6" cy="21.4" r="0.8" style="animation-delay:-3.3s"/><circle class="star" cx="115.2" cy="26.7" r="0.6" style="animation-delay:-1.2s"/><circle class="star" cx="259.9" cy="36.7" r="0.6" style="animation-delay:-0.4s"/><circle class="star" cx="262" cy="45.6" r="0.9" style="animation-delay:-1s"/><circle class="star" cx="184.7" cy="57.4" r="0.8" style="animation-delay:-3.8s"/></g>
+<ellipse class="warm" cx="92" cy="121" rx="190" ry="78" fill="url(#glow)"/>
+<circle cx="92" cy="115" r="11" fill="url(#sun)"/>
+<path d="M-4 106.3L22 110.4L48 105.8L74 107.6L100 105.6L126 109.5L152 108.9L178 110.4L204 109.5L230 110.2L256 108.2L282 110.4L308 109.2L334 107.2L344 110.4L344 132L-4 132Z" fill="#4f2333" opacity=".9"/>
+<path d="M-4 114.5L16 113.8L36 113.3L56 114.9L76 113.8L96 116.7L116 116.8L136 113.9L156 113.4L176 115.1L196 113.7L216 115.2L236 116.3L256 114L276 114.7L296 116.6L316 114.8L336 114.4L344 116.6L344 132L-4 132Z" fill="#3e1a24"/>
+<path d="M6 121L18 106L24 101L28 90L32 88L36 94L40 105L54 112L70 121Z" fill="url(#rk-spire)"/><g clip-path="url(#c-spire)"><g stroke="#6f2818" stroke-width=".8" stroke-opacity=".55" fill="none"><path d="M2 95.7L14 95.5L26 95.2L38 95.5L50 95.7L62 95.4L74 94.9"/><path d="M2 100.7L14 101.1L26 100.9L38 100.8L50 101.2L62 100.3L74 100.9"/><path d="M2 106.5L14 106.9L26 106.2L38 107L50 105.9L62 106.5L74 106.5"/><path d="M2 111.8L14 111.7L26 111.7L38 112L50 111.2L62 111.6L74 112.1"/><path d="M2 117.2L14 116.4L26 117L38 116.4L50 116.7L62 116.7L74 116.3"/></g><path d="M6 121L18 106L24 101L28 90L32 88L36 94L40 105L54 112L70 121Z" fill="url(#sh-spire)"/><path d="M18 106L24 101L28 90L32 88L36 94L40 105L54 112" stroke="#ff9d5a" stroke-width="2.2" stroke-opacity=".7" fill="none"/></g>
+<path d="M130 121L140 110L148 106L152 94L158 90L164 86L238 86L244 90L250 97L256 109L272 114L296 121Z" fill="url(#rk-mesa)"/><g clip-path="url(#c-mesa)"><g stroke="#6f2818" stroke-width=".8" stroke-opacity=".55" fill="none"><path d="M126 92.1L138 92L150 92L162 92L174 91.7L186 92.4L198 91.4L210 92.4L222 92.4L234 91.9L246 92.3L258 92.1L270 92L282 91.7L294 91.7L300 91.7"/><path d="M126 98L138 97.3L150 97.3L162 97.4L174 97.9L186 97.5L198 97.5L210 97.2L222 97.2L234 97L246 97.1L258 97.2L270 97.9L282 97.5L294 97L300 97.4"/><path d="M126 102.5L138 102.3L150 102.8L162 102.1L174 102.8L186 102.1L198 103L210 102.6L222 101.9L234 102.8L246 102.1L258 102.2L270 102L282 102.8L294 101.9L300 102.7"/><path d="M126 108.5L138 108L150 107.8L162 108.8L174 108.5L186 107.9L198 108.9L210 108.8L222 107.9L234 107.7L246 108.4L258 107.9L270 108.6L282 108.2L294 108.5L300 108.4"/><path d="M126 115.9L138 115.6L150 115.6L162 115.3L174 115L186 115L198 115.9L210 115.1L222 115.4L234 115.3L246 115.6L258 115.5L270 115.9L282 115.4L294 115.3L300 115.7"/></g><path d="M130 121L140 110L148 106L152 94L158 90L164 86L238 86L244 90L250 97L256 109L272 114L296 121Z" fill="url(#sh-mesa)"/><path d="M140 110L148 106L152 94L158 90L164 86L238 86L244 90L250 97L256 109L272 114" stroke="#ff9d5a" stroke-width="2.2" stroke-opacity=".7" fill="none"/></g>
+<path d="M-4 124L26 122.5L56 123.9L86 124.2L116 124.2L146 122.1L176 122.7L206 123.7L236 123.8L266 121.9L296 122.7L326 123.5L344 123.6L344 132L-4 132Z" fill="#0f0907"/><path d="M-4 124L26 122.5L56 123.9L86 124.2L116 124.2L146 122.1L176 122.7L206 123.7L236 123.8L266 121.9L296 122.7L326 123.5L344 123.6" stroke="#8a4322" stroke-opacity=".5" fill="none"/><path d="M312 124V92M312 107H308.5Q304.2 107 304.2 102.7V98.2M312 111.1H316Q321 111.1 321 106.1V100.9" stroke="#0a0705" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g class="tile" style="animation-delay:0.1s"><rect x="86" y="26" width="36" height="36" rx="6" fill="#1a1418" fill-opacity="0.88" stroke="#3d2e29"/><text class="serif" x="104" y="51" font-size="21" text-anchor="middle" fill="#f5efe6">M</text></g><g class="tile" style="animation-delay:0.3s"><rect x="130" y="26" width="36" height="36" rx="6" fill="#1a1418" fill-opacity="0.88" stroke="#3d2e29"/><text class="serif" x="148" y="51" font-size="21" text-anchor="middle" fill="#f5efe6">E</text></g><g class="tile" style="animation-delay:0.4s"><rect x="174" y="26" width="36" height="36" rx="6" fill="#1a1418" fill-opacity="0.88" stroke="#3d2e29"/><text class="serif" x="192" y="51" font-size="21" text-anchor="middle" fill="#f5efe6">S</text></g><g class="tile" style="animation-delay:0.5s"><rect class="halo" x="216" y="24" width="40" height="40" rx="8" opacity=".5" fill="#f08a4b" filter="url(#soft)"/><rect x="218" y="26" width="36" height="36" rx="6" fill="#1a1418" stroke="#f08a4b" stroke-width="1.4"/><g class="waiting"><path class="caret" d="M236 35V53" stroke="#f08a4b" stroke-width="1.6" stroke-linecap="round"/></g><text class="serif summon" x="236" y="51" font-size="21" text-anchor="middle" fill="#f08a4b">A</text></g>
+    </g>
+    <path d="M0 132H340" stroke="#2c2420"/>
+  </g>
+  <rect x="1" y="1" width="338" height="254" rx="16" fill="none" stroke="#2c2420"/>
+
+  <text class="serif" x="23" y="169" font-size="25" fill="#f5efe6">On the Tip</text>
+  <text class="serif" x="24" y="193" font-size="15" fill="#b2a396"><tspan x="24" dy="0">The word’s on the tip of your tongue.</tspan><tspan x="24" dy="19">A daily game built to summon it.</tspan></text>
+  <g class="mono" font-size="11" letter-spacing="1.4">
+    <circle class="pulse" cx="27.5" cy="233.5" r="3.5" fill="#5cc489"/>
+    <circle cx="27.5" cy="233.5" r="3.5" fill="#5cc489"/>
+    <text x="37" y="237" fill="#b2a396">LIVE ON iOS</text>
+    <text x="316" y="237" text-anchor="end" fill="#f08a4b" letter-spacing=".4">App Store →</text>
+  </g>
+</svg>

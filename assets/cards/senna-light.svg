@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 216" width="340" height="216" role="img" aria-labelledby="t d">
+  <title id="t">Senna. My Claude Code harness, packaged as a plugin marketplace. Every project gets the same guardrails, hooks, agents, and review workflow. Open source on GitHub.</title>
+  <desc id="d">An agent weaves down a lane, lighting gates marked guard, hooks and review on its way to ship.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+    .star { animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    .lit0 { animation: lit0 8s linear infinite; } @keyframes lit0 { 0%, 13.0% { opacity: 0; } 14%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .lit1 { animation: lit1 8s linear infinite; } @keyframes lit1 { 0%, 35.1% { opacity: 0; } 36.1%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .lit2 { animation: lit2 8s linear infinite; } @keyframes lit2 { 0%, 57.3% { opacity: 0; } 58.3%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .lit3 { animation: lit3 8s linear infinite; } @keyframes lit3 { 0%, 79.4% { opacity: 0; } 80.4%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    .f1 { animation: f1 8s linear infinite; } @keyframes f1 { 0%, 11.5% { opacity: 0; } 12.5% { opacity: 1; } 18.5%, 100% { opacity: 0; } }
+    .f2 { animation: f2 8s linear infinite; } @keyframes f2 { 0%, 24% { opacity: 0; } 25% { opacity: 1; } 31%, 100% { opacity: 0; } }
+    .f3 { animation: f3 8s linear infinite; } @keyframes f3 { 0%, 36.5% { opacity: 0; } 37.5% { opacity: 1; } 43.5%, 100% { opacity: 0; } }
+    .f4 { animation: f4 8s linear infinite; } @keyframes f4 { 0%, 49% { opacity: 0; } 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
+    .f5 { animation: f5 8s linear infinite; } @keyframes f5 { 0%, 61.5% { opacity: 0; } 62.5% { opacity: 1; } 68.5%, 100% { opacity: 0; } }
+    .f6 { animation: f6 8s linear infinite; } @keyframes f6 { 0%, 74% { opacity: 0; } 75% { opacity: 1; } 81%, 100% { opacity: 0; } }
+    .run { animation: run 8s linear infinite; }
+    @keyframes run { 0% { transform: translateX(30px); opacity: 0; } 3% { opacity: 1; } 85% { transform: translateX(310px); opacity: 1; } 92%, 100% { transform: translateX(310px); opacity: 0; } }
+    .weave { animation: weave 1s linear infinite alternate; }
+    @keyframes weave { from { transform: translateY(-18px); } to { transform: translateY(18px); } }
+    .trail { stroke-dasharray: 1; animation: trail 8s linear infinite; }
+    @keyframes trail { 0% { stroke-dashoffset: 1; } 85% { stroke-dashoffset: 0; } 88% { opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="card"><rect x="1" y="1" width="338" height="214" rx="16"/></clipPath><clipPath id="band"><rect width="340" height="92"/></clipPath><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".8" fill="#e2c4a6"/></pattern></defs>
+  <g clip-path="url(#card)">
+    <rect width="340" height="216" fill="#fcf7f1"/>
+    <g clip-path="url(#band)">
+<rect width="340" height="92" fill="#f8efe4"/>
+<rect width="340" height="92" fill="url(#dots)"/>
+<path d="M24 26H316M24 70H316M24 26v-5M24 70v5M48.3 26v-5M48.3 70v5M72.7 26v-5M72.7 70v5M97 26v-5M97 70v5M121.3 26v-5M121.3 70v5M145.7 26v-5M145.7 70v5M170 26v-5M170 70v5M194.3 26v-5M194.3 70v5M218.7 26v-5M218.7 70v5M243 26v-5M243 70v5M267.3 26v-5M267.3 70v5M291.7 26v-5M291.7 70v5M316 26v-5M316 70v5" stroke="#74574a" stroke-opacity=".6" stroke-width="1.2" fill="none"/><path d="M72.7 26V70" stroke="#74574a" stroke-dasharray="3 3"/><g fill="#74574a"><circle cx="72.7" cy="26" r="1.8"/><circle cx="72.7" cy="70" r="1.8"/><text class="mono" font-size="7.5" letter-spacing="1" text-anchor="middle" x="72.7" y="14">GUARD</text></g><g class="lit0" fill="#3c8c5a"><path d="M72.7 26V70" stroke="#3c8c5a" stroke-width="1.4"/><circle cx="72.7" cy="26" r="1.8"/><circle cx="72.7" cy="70" r="1.8"/><text class="mono" font-size="7.5" letter-spacing="1" text-anchor="middle" x="72.7" y="14">GUARD</text></g><path d="M145.7 26V70" stroke="#74574a" stroke-dasharray="3 3"/><g fill="#74574a"><circle cx="145.7" cy="26" r="1.8"/><circle cx="145.7" cy="70" r="1.8"/><text class="mono" font-size="7.5" letter-spacing="1" text-anchor="middle" x="145.7" y="14">HOOKS</text></g><g class="lit1" fill="#3c8c5a"><path d="M145.7 26V70" stroke="#3c8c5a" stroke-width="1.4"/><circle cx="145.7" cy="26" r="1.8"/><circle cx="145.7" cy="70" r="1.8"/><text class="mono" font-size="7.5" letter-spacing="1" text-anchor="middle" x="145.7" y="14">HOOKS</text></g><path d="M218.7 26V70" stroke="#74574a" stroke-dasharray="3 3"/><g fill="#74574a"><circle cx="218.7" cy="26" r="1.8"/><circle cx="218.7" cy="70" r="1.8"/><text class="mono" font-size="7.5" letter-spacing="1" text-anchor="middle" x="218.7" y="14">REVIEW</text></g><g class="lit2" fill="#3c8c5a"><path d="M218.7 26V70" stroke="#3c8c5a" stroke-width="1.4"/><circle cx="218.7" cy="26" r="1.8"/><circle cx="218.7" cy="70" r="1.8"/><text class="mono" font-size="7.5" letter-spacing="1" text-anchor="middle" x="218.7" y="14">REVIEW</text></g><g fill="#24180f" fill-opacity=".55"><rect x="287.7" y="26" width="4" height="4"/><rect x="291.7" y="30" width="4" height="4"/><rect x="287.7" y="34" width="4" height="4"/><rect x="291.7" y="38" width="4" height="4"/><rect x="287.7" y="42" width="4" height="4"/><rect x="291.7" y="46" width="4" height="4"/><rect x="287.7" y="50" width="4" height="4"/><rect x="291.7" y="54" width="4" height="4"/><rect x="287.7" y="58" width="4" height="4"/><rect x="291.7" y="62" width="4" height="4"/><rect x="287.7" y="66" width="4" height="4"/></g><text class="mono" font-size="7.5" letter-spacing="1" text-anchor="middle" x="291.7" y="14" fill="#c2502a">SHIP</text><g class="lit3"><text class="mono" font-size="7.5" letter-spacing="1" text-anchor="middle" x="291.7" y="14" fill="#3c8c5a">SHIP</text></g><path class="trail" pathLength="1" d="M30 30L71.2 66L112.4 30L153.5 66L194.7 30L235.9 66L277.1 30L310 58.8" stroke="#c2502a" stroke-opacity=".35" stroke-width="1.2" stroke-linejoin="round" fill="none"/><path class="f1" d="M64.2 70H78.2" stroke="#3c8c5a" stroke-width="2.4" stroke-linecap="round" opacity="0"/><path class="f2" d="M105.4 26H119.4" stroke="#3c8c5a" stroke-width="2.4" stroke-linecap="round" opacity="0"/><path class="f3" d="M146.5 70H160.5" stroke="#3c8c5a" stroke-width="2.4" stroke-linecap="round" opacity="0"/><path class="f4" d="M187.7 26H201.7" stroke="#3c8c5a" stroke-width="2.4" stroke-linecap="round" opacity="0"/><path class="f5" d="M228.9 70H242.9" stroke="#3c8c5a" stroke-width="2.4" stroke-linecap="round" opacity="0"/><path class="f6" d="M270.1 26H284.1" stroke="#3c8c5a" stroke-width="2.4" stroke-linecap="round" opacity="0"/><g class="run" transform="translate(310 0)"><g class="weave" transform="translate(0 10.8)"><circle cy="48" r="8" fill="#c2502a" fill-opacity=".18"/><circle cy="48" r="4" fill="#c2502a"/></g></g>
+    </g>
+    <path d="M0 92H340" stroke="#ead9c6"/>
+  </g>
+  <rect x="1" y="1" width="338" height="214" rx="16" fill="none" stroke="#ead9c6"/>
+
+  <text class="serif" x="23" y="129" font-size="25" fill="#24180f">Senna</text>
+  <text class="serif" x="24" y="153" font-size="15" fill="#74574a"><tspan x="24" dy="0">My Claude Code harness, packaged</tspan><tspan x="24" dy="19">as a plugin marketplace.</tspan></text>
+  <g class="mono" font-size="11" letter-spacing="1.4">
+    <circle cx="27.5" cy="193.5" r="3.5" fill="#89e051"/>
+    <text x="37" y="197" fill="#74574a">SHELL · MIT</text>
+    <text x="316" y="197" text-anchor="end" fill="#c2502a" letter-spacing=".4">GitHub →</text>
+  </g>
+</svg>

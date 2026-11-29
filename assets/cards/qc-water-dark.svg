@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 256" width="340" height="256" role="img" aria-labelledby="t d">
+  <title id="t">Queen Creek Water. Your 2027 water bill, before it arrives. New town rates, projected to 2032. Live at lorem.llc/qc-water.</title>
+  <desc id="d">A drop of water falls into the creek below a mesa while a bar chart climbs from 2026 to 2032.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+    .warm { animation: warm 9s ease-in-out infinite alternate; }
+    @keyframes warm { from { opacity: .6; } to { opacity: 1; } }
+    .star { animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    .bar { transform-box: fill-box; transform-origin: center; animation: eq 1.5s ease-in-out infinite alternate; }
+    @keyframes eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+    .tile { animation: rise 1s cubic-bezier(.2,.7,.2,1) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+    .halo { animation: breathe 2.4s ease-in-out infinite alternate; }
+    @keyframes breathe { from { opacity: .25; } to { opacity: .8; } }
+    .caret { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .waiting { animation: waiting 7s infinite; }
+    @keyframes waiting { 0%, 58% { opacity: 1; } 60%, 92% { opacity: 0; } 94%, 100% { opacity: 1; } }
+    .summon { opacity: 0; animation: summon 7s infinite; }
+    @keyframes summon { 0%, 58% { opacity: 0; transform: translateY(3px); } 62%, 90% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; } }
+    .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+    @keyframes grow { from { transform: scaleY(0); } }
+    .drop { animation: fall 5s cubic-bezier(.55,0,1,.45) infinite; }
+    @keyframes fall { 0% { opacity: 0; transform: none; } 6% { opacity: 1; } 30% { opacity: 1; transform: translateY(62px); } 32%, 100% { opacity: 0; transform: translateY(64px); } }
+    .ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ripple 5s ease-out infinite; }
+    .ripple.late { animation-delay: .35s; }
+    @keyframes ripple { 0%, 30% { opacity: 0; transform: scale(.3); } 32% { opacity: .9; } 70%, 100% { opacity: 0; transform: scale(3.2); } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="card"><rect x="1" y="1" width="338" height="254" rx="16"/></clipPath><clipPath id="vignette"><rect width="340" height="132"/></clipPath><linearGradient id="sky" x1="0" y1="0" x2="0" y2="121" gradientUnits="userSpaceOnUse"><stop offset="0.0" stop-color="#09090f"/><stop offset="0.453" stop-color="#141227"/><stop offset="0.733" stop-color="#2b1833"/><stop offset="0.893" stop-color="#5c2430"/><stop offset="1.0" stop-color="#a7452a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#f2743a" stop-opacity="0.55"/><stop offset="0.5" stop-color="#f2743a" stop-opacity="0.19"/><stop offset="1" stop-color="#f2743a" stop-opacity="0"/></radialGradient><radialGradient id="sun"><stop offset="0" stop-color="#ffdcb0"/><stop offset="0.7" stop-color="#ffdcb0"/><stop offset="1" stop-color="#f27a3c"/></radialGradient><linearGradient id="rk-mesa" x1="0" y1="92" x2="0" y2="121" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#983d25"/><stop offset="0.55" stop-color="#8a3420"/><stop offset="1" stop-color="#652416"/></linearGradient><clipPath id="c-mesa"><path d="M112 121L122 108L130 103L135 95L141 93L300 92L306 97L312 104L328 108L346 112Z"/></clipPath><linearGradient id="sh-mesa" x1="346" y1="0" x2="112" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#160806" stop-opacity="0"/><stop offset="1" stop-color="#160806" stop-opacity="0.62"/></linearGradient></defs>
+  <g clip-path="url(#card)">
+    <rect width="340" height="256" fill="#0e0c11"/>
+    <g clip-path="url(#vignette)">
+<rect width="340" height="132" fill="url(#sky)"/>
+<g fill="#fff" fill-opacity=".75"><circle class="star" cx="229" cy="11.1" r="0.8" style="animation-delay:-3.4s"/><circle class="star" cx="278.4" cy="34.8" r="0.8" style="animation-delay:-1.5s"/><circle class="star" cx="179.1" cy="12" r="0.8" style="animation-delay:-2.4s"/><circle class="star" cx="99.3" cy="27.2" r="0.9" style="animation-delay:-1.8s"/><circle class="star" cx="318.9" cy="60.4" r="0.9" style="animation-delay:-0.4s"/><circle class="star" cx="32.3" cy="22.2" r="0.6" style="animation-delay:-2.8s"/><circle class="star" cx="275.9" cy="37.5" r="0.8" style="animation-delay:-2.3s"/><circle class="star" cx="19" cy="35.5" r="0.6" style="animation-delay:-1.7s"/><circle class="star" cx="10.8" cy="42.7" r="1" style="animation-delay:-0.3s"/><circle class="star" cx="195.9" cy="7.3" r="0.6" style="animation-delay:-0.6s"/><circle class="star" cx="286.8" cy="46.8" r="0.9" style="animation-delay:-0.9s"/><circle class="star" cx="240.9" cy="45.2" r="0.7" style="animation-delay:-3.7s"/><circle class="star" cx="210.5" cy="21.8" r="0.8" style="animation-delay:-1.9s"/><circle class="star" cx="77" cy="40.6" r="0.5" style="animation-delay:-1.8s"/><circle class="star" cx="188.4" cy="6.1" r="0.8" style="animation-delay:-0.4s"/><circle class="star" cx="218.5" cy="25.1" r="0.5" style="animation-delay:-4s"/></g>
+<ellipse class="warm" cx="300" cy="121" rx="190" ry="78" fill="url(#glow)"/>
+<circle cx="300" cy="115" r="11" fill="url(#sun)"/>
+<path d="M-4 105.8L22 106.3L48 108L74 106.7L100 108.2L126 107.9L152 108.4L178 108.2L204 107L230 106.6L256 109L282 107.6L308 108.1L334 110.1L344 105.5L344 132L-4 132Z" fill="#4f2333" opacity=".9"/>
+<path d="M-4 114.1L16 115.3L36 113.2L56 116L76 114.6L96 114.3L116 113.8L136 116.9L156 113.2L176 116.3L196 115.8L216 116.6L236 115.8L256 114.4L276 115.2L296 116.7L316 113.2L336 116.4L344 115.7L344 132L-4 132Z" fill="#3e1a24"/>
+<path d="M112 121L122 108L130 103L135 95L141 93L300 92L306 97L312 104L328 108L346 112Z" fill="url(#rk-mesa)"/><g clip-path="url(#c-mesa)"><g stroke="#6f2818" stroke-width=".8" stroke-opacity=".55" fill="none"><path d="M108 97.3L120 96.5L132 96.2L144 96.5L156 96.8L168 96.2L180 96.9L192 96.7L204 96.6L216 97.1L228 96.9L240 97.3L252 97.2L264 97.2L276 97.3L288 97.2L300 96.8L312 96.3L324 96.7L336 96.9L348 97.4L350 97"/><path d="M108 102.8L120 103.5L132 102.7L144 102.9L156 102.7L168 103.6L180 103.8L192 103.4L204 102.8L216 103.6L228 102.9L240 103.5L252 103.5L264 103.8L276 102.9L288 103L300 103.1L312 102.8L324 103.8L336 103.4L348 102.8L350 103.3"/><path d="M108 108.7L120 108L132 107.5L144 108.4L156 107.9L168 108.3L180 108.5L192 107.6L204 108.2L216 108.7L228 107.8L240 107.8L252 108.4L264 107.6L276 108.5L288 108.5L300 108.7L312 108.5L324 108.2L336 108.1L348 108.2L350 108.3"/><path d="M108 115.6L120 116.1L132 116L144 115.8L156 115.7L168 116.4L180 116.2L192 116.3L204 115.8L216 116L228 115.7L240 115.6L252 115.6L264 116.2L276 116.5L288 116.1L300 116.4L312 115.6L324 116.1L336 115.6L348 116.1L350 115.8"/></g><path d="M112 121L122 108L130 103L135 95L141 93L300 92L306 97L312 104L328 108L346 112Z" fill="url(#sh-mesa)"/><path d="M122 108L130 103L135 95L141 93L300 92L306 97L312 104L328 108" stroke="#ff9d5a" stroke-width="2.2" stroke-opacity=".7" fill="none"/></g>
+<path d="M-4 124L26 123.1L56 122.4L86 123L116 122.5L146 123.7L176 122.8L206 123.8L236 123.2L266 123.4L296 123.3L326 123.2L344 122L344 132L-4 132Z" fill="#0f0907"/><path d="M-4 124L26 123.1L56 122.4L86 123L116 122.5L146 123.7L176 122.8L206 123.8L236 123.2L266 123.4L296 123.3L326 123.2L344 122" stroke="#8a4322" stroke-opacity=".5" fill="none"/><path d="M6 128Q52 123.5 100 127Q56 132 6 128Z" fill="#4fc1b6" fill-opacity=".85"/><path d="M24 127.2Q56 125.2 84 126.8" stroke="#b4f0e6" stroke-width=".8" fill="none" opacity=".8"/><path d="M104 124V97.7M104 110H101.1Q97.6 110 97.6 106.5V103.3M104 112.8H107.2Q111.1 112.8 111.1 108.9V104.4" stroke="#0a0705" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M184 64.5H324" stroke="#b2a396" stroke-opacity=".5" stroke-dasharray="2 2"/><rect class="grow" x="188" y="48" width="12" height="16" rx="2.5" fill="#b2a396" fill-opacity="0.55" style="animation-delay:0.2s"/><rect class="grow" x="208" y="42" width="12" height="22" rx="2.5" fill="#4fc1b6" fill-opacity="0.68" style="animation-delay:0.3s"/><rect class="grow" x="228" y="38" width="12" height="26" rx="2.5" fill="#4fc1b6" fill-opacity="0.75" style="animation-delay:0.4s"/><rect class="grow" x="248" y="34" width="12" height="30" rx="2.5" fill="#4fc1b6" fill-opacity="0.81" style="animation-delay:0.5s"/><rect class="grow" x="268" y="29" width="12" height="35" rx="2.5" fill="#4fc1b6" fill-opacity="0.87" style="animation-delay:0.6s"/><rect class="grow" x="288" y="24" width="12" height="40" rx="2.5" fill="#4fc1b6" fill-opacity="0.94" style="animation-delay:0.7s"/><rect class="grow" x="308" y="18" width="12" height="46" rx="2.5" fill="#4fc1b6" fill-opacity="1.0" style="animation-delay:0.8s"/><g class="mono" font-size="9" fill="#f5efe6" fill-opacity=".7" text-anchor="middle"><text x="194" y="76">’26</text><text x="314" y="76">’32</text></g>
+<g class="drop"><path d="M64 30C63 35 55 43 55 49a9 9 0 0 0 18 0C73 43 65 35 64 30Z" fill="#4fc1b6"/><path d="M60 46q-1 4 1.5 6.5" stroke="#b4f0e6" stroke-width="1.6" stroke-linecap="round" fill="none"/></g><g fill="none" stroke="#b4f0e6" stroke-width=".9"><ellipse class="ripple" cx="64" cy="128" rx="5" ry="1.3"/><ellipse class="ripple late" cx="64" cy="128" rx="3.2" ry=".9"/></g>
+    </g>
+    <path d="M0 132H340" stroke="#2c2420"/>
+  </g>
+  <rect x="1" y="1" width="338" height="254" rx="16" fill="none" stroke="#2c2420"/>
+
+  <text class="serif" x="23" y="169" font-size="25" fill="#f5efe6">Queen Creek Water</text>
+  <text class="serif" x="24" y="193" font-size="15" fill="#b2a396"><tspan x="24" dy="0">Your 2027 water bill, before it arrives.</tspan><tspan x="24" dy="19">New town rates, projected to 2032.</tspan></text>
+  <g class="mono" font-size="11" letter-spacing="1.4">
+    <circle class="pulse" cx="27.5" cy="233.5" r="3.5" fill="#5cc489"/>
+    <circle cx="27.5" cy="233.5" r="3.5" fill="#5cc489"/>
+    <text x="37" y="237" fill="#b2a396">LIVE</text>
+    <text x="316" y="237" text-anchor="end" fill="#f08a4b" letter-spacing=".4">lorem.llc/qc-water →</text>
+  </g>
+</svg>

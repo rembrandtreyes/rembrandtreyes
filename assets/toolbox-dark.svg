@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 268" width="936" height="268" role="img" aria-labelledby="t">
+  <title id="t">Toolbox. Languages: TypeScript, Go, Rust, Python, C#. Frontend: React, Next.js, React Native. Backend and data: Node.js, Postgres, Supabase, SQLite. Infrastructure: Docker, Vercel. AI: Claude, MCP, agent orchestration. Games: Unity.</title>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    .chip { animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(5px); } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="panel"><rect x="1" y="1" width="934" height="266" rx="16"/></clipPath></defs>
+  <g clip-path="url(#panel)">
+    <rect width="936" height="268" fill="#0e0c11"/>
+    <path d="M0 44H936" stroke="#2c2420"/>
+  </g>
+  <rect x="1" y="1" width="934" height="266" rx="16" fill="none" stroke="#2c2420"/>
+  <g font-size="11" letter-spacing="1.4" fill="#b2a396">
+    <circle class="pulse" cx="49.5" cy="26.5" r="3.5" fill="#f08a4b"/>
+    <circle cx="49.5" cy="26.5" r="3.5" fill="#f08a4b"/>
+    <text x="59" y="30">TOOLBOX · WHAT I BUILD WITH</text>
+    <text x="890" y="30" text-anchor="end">18 TOOLS</text>
+  </g>
+  <text x="46" y="71" font-size="10.5" letter-spacing="1.4" fill="#b2a396"><tspan fill="#f08a4b">01</tspan><tspan dx="10">LANGUAGES</tspan></text>
+  <g class="chip" style="animation-delay:0.1s"><rect x="46" y="81" width="114" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><circle cx="61.5" cy="94.0" r="3.5" fill="#3178c6"/><text x="71" y="98.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">TypeScript</text></g>
+  <g class="chip" style="animation-delay:0.2s"><rect x="168" y="81" width="52.4" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><circle cx="183.5" cy="94.0" r="3.5" fill="#00ADD8"/><text x="193" y="98.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Go</text></g>
+  <g class="chip" style="animation-delay:0.2s"><rect x="228.4" y="81" width="67.8" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><circle cx="243.9" cy="94.0" r="3.5" fill="#dea584"/><text x="253.4" y="98.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Rust</text></g>
+  <g class="chip" style="animation-delay:0.3s"><rect x="304.2" y="81" width="83.2" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><circle cx="319.7" cy="94.0" r="3.5" fill="#3572A5"/><text x="329.2" y="98.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Python</text></g>
+  <g class="chip" style="animation-delay:0.3s"><rect x="395.4" y="81" width="52.4" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><circle cx="410.9" cy="94.0" r="3.5" fill="#178600"/><text x="420.4" y="98.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">C#</text></g>
+  <text x="492" y="71" font-size="10.5" letter-spacing="1.4" fill="#b2a396"><tspan fill="#f08a4b">02</tspan><tspan dx="10">FRONTEND</tspan></text>
+  <g class="chip" style="animation-delay:0.3s"><rect x="492" y="81" width="62.5" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="504" y="98.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">React</text></g>
+  <g class="chip" style="animation-delay:0.4s"><rect x="562.5" y="81" width="77.9" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="574.5" y="98.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Next.js</text></g>
+  <g class="chip" style="animation-delay:0.4s"><rect x="648.4" y="81" width="116.4" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="660.4" y="98.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">React Native</text></g>
+  <path d="M46 116H444" stroke="#2c2420" stroke-dasharray="2 4"/>
+  <text x="46" y="143" font-size="10.5" letter-spacing="1.4" fill="#b2a396"><tspan fill="#f08a4b">03</tspan><tspan dx="10">BACKEND AND DATA</tspan></text>
+  <g class="chip" style="animation-delay:0.5s"><rect x="46" y="153" width="77.9" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="58" y="170.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Node.js</text></g>
+  <g class="chip" style="animation-delay:0.5s"><rect x="131.9" y="153" width="85.6" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="143.9" y="170.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Postgres</text></g>
+  <g class="chip" style="animation-delay:0.6s"><rect x="225.5" y="153" width="85.6" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="237.5" y="170.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Supabase</text></g>
+  <g class="chip" style="animation-delay:0.6s"><rect x="319.1" y="153" width="70.2" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="331.1" y="170.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">SQLite</text></g>
+  <path d="M492 116H890" stroke="#2c2420" stroke-dasharray="2 4"/>
+  <text x="492" y="143" font-size="10.5" letter-spacing="1.4" fill="#b2a396"><tspan fill="#f08a4b">04</tspan><tspan dx="10">INFRASTRUCTURE</tspan></text>
+  <g class="chip" style="animation-delay:0.6s"><rect x="492" y="153" width="70.2" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="504" y="170.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Docker</text></g>
+  <g class="chip" style="animation-delay:0.7s"><rect x="570.2" y="153" width="70.2" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="582.2" y="170.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Vercel</text></g>
+  <path d="M46 188H444" stroke="#2c2420" stroke-dasharray="2 4"/>
+  <text x="46" y="215" font-size="10.5" letter-spacing="1.4" fill="#b2a396"><tspan fill="#f08a4b">05</tspan><tspan dx="10">AI</tspan></text>
+  <g class="chip" style="animation-delay:0.7s"><rect x="46" y="225" width="70.2" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="58" y="242.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Claude</text></g>
+  <g class="chip" style="animation-delay:0.8s"><rect x="124.2" y="225" width="47.1" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="136.2" y="242.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">MCP</text></g>
+  <g class="chip" style="animation-delay:0.8s"><rect x="179.3" y="225" width="170.3" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="191.3" y="242.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">agent orchestration</text></g>
+  <path d="M492 188H890" stroke="#2c2420" stroke-dasharray="2 4"/>
+  <text x="492" y="215" font-size="10.5" letter-spacing="1.4" fill="#b2a396"><tspan fill="#f08a4b">06</tspan><tspan dx="10">GAMES</tspan></text>
+  <g class="chip" style="animation-delay:0.8s"><rect x="492" y="225" width="62.5" height="26" rx="13.0" fill="#1a1418" stroke="#3d2e29"/><text x="504" y="242.4" font-size="12.5" letter-spacing="0.2" fill="#f5efe6">Unity</text></g>
+</svg>

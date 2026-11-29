@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" width="200" height="40" role="img" aria-labelledby="t">
+  <title id="t">hello@lorem.llc</title>
+  <style>
+    .go { animation: go 4s ease-in-out infinite; }
+    @keyframes go { 0%, 70%, 100% { transform: none; } 80% { transform: translateX(2.5px); } 90% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <rect x=".5" y=".5" width="199" height="39" rx="19.5" fill="#fcf7f1" stroke="#ead9c6"/>
+  <path d="M19 15H31A1.5 1.5 0 0 1 32.5 16.5V23.5A1.5 1.5 0 0 1 31 25H19A1.5 1.5 0 0 1 17.5 23.5V16.5A1.5 1.5 0 0 1 19 15ZM18 16L25 21L32 16" stroke="#c2502a" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="42" y="24.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="0.4" fill="#24180f">hello@lorem.llc</text>
+  <path class="go" d="M174 20h10m-4 -4l4 4l-4 4" stroke="#c2502a" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

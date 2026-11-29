@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 216" width="340" height="216" role="img" aria-labelledby="t d">
+  <title id="t">Ariadne. The thread through the labyrinth. A deterministic call graph for your whole codebase, served to agents over MCP and LSP in under 5 ms. Written in Rust and shipped as a single static binary. Open source on GitHub.</title>
+  <desc id="d">A thread runs from a spool through a maze to the way out.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+    .star { animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    .thread { stroke-dasharray: 1; animation: thread 8s linear infinite; }
+    @keyframes thread { 0% { stroke-dashoffset: 1; opacity: 0; } 3% { opacity: 1; } 70%, 90% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="card"><rect x="1" y="1" width="338" height="214" rx="16"/></clipPath><clipPath id="band"><rect width="340" height="92"/></clipPath><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".8" fill="#e2c4a6"/></pattern></defs>
+  <g clip-path="url(#card)">
+    <rect width="340" height="216" fill="#fcf7f1"/>
+    <g clip-path="url(#band)">
+<rect width="340" height="92" fill="#f8efe4"/>
+<rect width="340" height="92" fill="url(#dots)"/>
+<path d="M25 11H315M35 21H45M65 21H75M85 21H105M135 21H145M155 21H175M215 21H225M235 21H245M255 21H265M275 21H305M35 31H65M75 31H85M95 31H135M145 31H155M175 31H195M205 31H215M265 31H275M295 31H315M25 41H45M65 41H105M115 41H125M135 41H175M215 41H265M285 41H305M25 51H65M85 51H95M125 51H135M145 51H155M205 51H215M235 51H275M285 51H305M25 61H45M65 61H75M115 61H125M135 61H165M175 61H185M195 61H235M245 61H265M275 61H285M35 71H55M75 71H85M95 71H125M145 71H155M165 71H175M185 71H195M205 71H225M235 71H245M265 71H295M25 81H315M25 11V41M25 51V81M35 21V31M55 11V21M55 31V71M65 21V31M65 61V71M75 31V61M75 71V81M85 11V31M85 51V71M95 51V61M105 41V71M115 21V41M115 51V61M125 11V21M125 41V51M125 61V71M135 21V31M135 51V81M145 21V31M145 41V51M155 11V21M155 71V81M165 21V41M165 51V71M175 41V61M185 21V31M185 41V71M195 11V51M195 61V71M205 21V51M205 71V81M215 51V61M225 21V51M235 11V31M235 51V71M245 31V41M255 21V41M255 61V81M265 11V21M265 61V71M275 21V41M275 51V61M285 21V41M285 51V61M295 61V71M305 41V71M315 11V41M315 51V81" stroke="#74574a" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="square" fill="none"/>
+<path class="thread" pathLength="1" d="M14 46L50 46L50 36L30 36L30 16L50 16L50 26L60 26L60 16L80 16L80 26L70 26L70 36L60 36L60 46L70 46L70 56L60 56L60 76L70 76L70 66L80 66L80 46L100 46L100 66L90 66L90 76L130 76L130 56L120 56L120 46L110 46L110 36L90 36L90 26L110 26L110 16L120 16L120 26L130 26L130 16L150 16L150 26L160 26L160 36L130 36L130 46L140 46L140 56L160 56L160 46L170 46L170 66L180 66L180 76L200 76L200 66L230 66L230 76L250 76L250 66L240 66L240 56L270 56L270 66L290 66L290 56L300 56L300 76L310 76L310 46L326 46" stroke="#c2502a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle class="pulse" cx="14" cy="46" r="3" fill="#c2502a"/><circle cx="14" cy="46" r="3" fill="#c2502a"/><circle cx="326" cy="46" r="2.6" stroke="#c2502a" stroke-width="1.4" fill="#f8efe4"/>
+    </g>
+    <path d="M0 92H340" stroke="#ead9c6"/>
+  </g>
+  <rect x="1" y="1" width="338" height="214" rx="16" fill="none" stroke="#ead9c6"/>
+
+  <text class="serif" x="23" y="129" font-size="25" fill="#24180f">Ariadne</text>
+  <text class="serif" x="24" y="153" font-size="15" fill="#74574a"><tspan x="24" dy="0">A deterministic call graph, served</tspan><tspan x="24" dy="19">to your agents in under 5 ms.</tspan></text>
+  <g class="mono" font-size="11" letter-spacing="1.4">
+    <circle cx="27.5" cy="193.5" r="3.5" fill="#dea584"/>
+    <text x="37" y="197" fill="#74574a">RUST · MIT/APACHE-2.0</text>
+    <text x="316" y="197" text-anchor="end" fill="#c2502a" letter-spacing=".4">GitHub →</text>
+  </g>
+</svg>

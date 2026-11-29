@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 216" width="340" height="216" role="img" aria-labelledby="t d">
+  <title id="t">Job Hunt HQ. A job-search command center that runs on your own machine. One Go binary, one page, and your data in a SQLite file. No accounts, no cloud. Open source on GitHub.</title>
+  <desc id="d">A board with Applied, Screen and Offer columns, where one card moves across to an offer.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+    .star { animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    .advance { animation: advance 9s cubic-bezier(.6,0,.3,1) infinite; }
+    @keyframes advance { 0% { opacity: 0; transform: none; } 5%, 22% { opacity: 1; transform: none; } 30%, 54% { opacity: 1; transform: translateX(101px); } 62%, 88% { opacity: 1; transform: translateX(202px); } 93% { opacity: 0; transform: translateX(202px); } 94%, 100% { opacity: 0; transform: none; } }
+    .check { animation: check 9s infinite; }
+    @keyframes check { 0%, 63% { opacity: 0; } 66%, 88% { opacity: 1; } 93%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="card"><rect x="1" y="1" width="338" height="214" rx="16"/></clipPath><clipPath id="band"><rect width="340" height="92"/></clipPath><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".8" fill="#e2c4a6"/></pattern></defs>
+  <g clip-path="url(#card)">
+    <rect width="340" height="216" fill="#fcf7f1"/>
+    <g clip-path="url(#band)">
+<rect width="340" height="92" fill="#f8efe4"/>
+<rect width="340" height="92" fill="url(#dots)"/>
+<rect x="24" y="8" width="90" height="78" rx="6" fill="#fffaf3" fill-opacity=".55" stroke="#e4cdb6"/><text class="mono" x="32" y="20" font-size="7.5" letter-spacing="1" fill="#74574a">APPLIED</text><rect x="125" y="8" width="90" height="78" rx="6" fill="#fffaf3" fill-opacity=".55" stroke="#e4cdb6"/><text class="mono" x="133" y="20" font-size="7.5" letter-spacing="1" fill="#74574a">SCREEN</text><rect x="226" y="8" width="90" height="78" rx="6" fill="#fffaf3" fill-opacity=".55" stroke="#e4cdb6"/><text class="mono" x="234" y="20" font-size="7.5" letter-spacing="1" fill="#74574a">OFFER</text><rect x="30" y="47" width="78" height="16" rx="3" fill="#fffaf3" stroke="#e4cdb6"/><rect x="36" y="51.6" width="36" height="2.6" rx="1.3" fill="#74574a" fill-opacity="0.45"/><rect x="36" y="56.4" width="22" height="2.6" rx="1.3" fill="#74574a" fill-opacity="0.3"/><circle cx="100" cy="55" r="3.2" fill="#74574a" fill-opacity="0.3"/><rect x="30" y="66" width="78" height="16" rx="3" fill="#fffaf3" stroke="#e4cdb6"/><rect x="36" y="70.6" width="36" height="2.6" rx="1.3" fill="#74574a" fill-opacity="0.45"/><rect x="36" y="75.4" width="22" height="2.6" rx="1.3" fill="#74574a" fill-opacity="0.3"/><circle cx="100" cy="74" r="3.2" fill="#74574a" fill-opacity="0.3"/><rect x="131" y="47" width="78" height="16" rx="3" fill="#fffaf3" stroke="#e4cdb6"/><rect x="137" y="51.6" width="36" height="2.6" rx="1.3" fill="#74574a" fill-opacity="0.45"/><rect x="137" y="56.4" width="22" height="2.6" rx="1.3" fill="#74574a" fill-opacity="0.3"/><circle cx="201" cy="55" r="3.2" fill="#74574a" fill-opacity="0.3"/><g class="advance" transform="translate(202 0)"><rect x="30" y="28" width="78" height="16" rx="3" fill="#fffaf3" stroke="#c2502a"/><rect x="36" y="32.6" width="36" height="2.6" rx="1.3" fill="#c2502a" fill-opacity="1"/><rect x="36" y="37.4" width="22" height="2.6" rx="1.3" fill="#c2502a" fill-opacity="0.55"/><circle cx="100" cy="36" r="3.2" fill="#c2502a" fill-opacity="0.55"/><path class="check" d="M80 36l2.5 2.5l5 -5" stroke="#3c8c5a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    </g>
+    <path d="M0 92H340" stroke="#ead9c6"/>
+  </g>
+  <rect x="1" y="1" width="338" height="214" rx="16" fill="none" stroke="#ead9c6"/>
+
+  <text class="serif" x="23" y="129" font-size="25" fill="#24180f">Job Hunt HQ</text>
+  <text class="serif" x="24" y="153" font-size="15" fill="#74574a"><tspan x="24" dy="0">A job-search command center</tspan><tspan x="24" dy="19">that runs on your own machine.</tspan></text>
+  <g class="mono" font-size="11" letter-spacing="1.4">
+    <circle cx="27.5" cy="193.5" r="3.5" fill="#00ADD8"/>
+    <text x="37" y="197" fill="#74574a">GO · MIT</text>
+    <text x="316" y="197" text-anchor="end" fill="#c2502a" letter-spacing=".4">GitHub →</text>
+  </g>
+</svg>

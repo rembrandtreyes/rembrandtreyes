@@ -19,12 +19,16 @@ jobs:
   snake:
     runs-on: ubuntu-latest
     steps:
-      - uses: Platane/snk@v3
+      # Checkout first: it cleans the workspace, so anything made before it is lost.
+      - uses: actions/checkout@v7
+      - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake-light.svg?color_snake=#d9622b&color_dots=#efe9df,#f6d3bb,#eea77c,#e07a45,#b24a18
-            dist/snake-dark.svg?color_snake=#f08a4b&color_dots=#1c1a17,#4a2a17,#7a3d1a,#b8561f,#f08a4b
+            raw/snake-light.svg?color_snake=#d9622b&color_dots=#efe9df,#f6d3bb,#eea77c,#e07a45,#b24a18
+            raw/snake-dark.svg?color_snake=#f08a4b&color_dots=#1c1a17,#4a2a17,#7a3d1a,#b8561f,#f08a4b
+      - name: Frame the snake to match the README cards
+        run: python3 scripts/frame-snake.py --out dist raw/snake-light.svg raw/snake-dark.svg
       - uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
@@ -36,15 +40,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Update recently pushed repos
+      - name: Redraw the Lately cards
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
-        run: scripts/update-recent.sh
+        run: python3 scripts/build-lately.py
       - name: Commit if changed
         run: |
-          git diff --quiet && exit 0
+          git add README.md assets/lately
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: refresh recently pushed"
+          git commit -m "chore: refresh recently pushed"
           git push

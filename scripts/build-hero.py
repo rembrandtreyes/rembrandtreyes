@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the profile hero: assets/hero-light.svg and assets/hero-dark.svg.
+"""Render the profile hero: assets/hero{,-narrow}-{light,dark}.svg.
 
 Sedona at sundown. The Mogollon Rim and a line of far mesas sit in the haze.
 Courthouse Butte, Cathedral Rock and Bell Rock stand in banded red sandstone,
@@ -10,13 +10,20 @@ straights and banking through the turns, the ocotillo sways, and the rocks
 redden as the sun sinks. Light and dark share one drawing and differ only in
 palette. Randomness is seeded, so reruns produce identical files.
 
+The scene tops a card, like the product cards further down, with my intro
+set in a panel beneath it. The full-width card puts my name over the sky.
+Phones get a narrow card instead: the sun and rocks cropped from the same
+scene, with the name, tagline and intro below at a size a phone can read.
+
     python3 scripts/build-hero.py
 """
 
 from __future__ import annotations
 
+import html
 import math
 import random
+import textwrap
 from pathlib import Path
 
 from hawk import hawk_svg
@@ -52,6 +59,7 @@ THEMES = {
         "cactus": "#2f3320", "spine": "#ffe2b0", "bloom": "#d63f24",
         "alpen": "#ff5a2c", "alpen_op": 0.2, "hawk": "#4a2c1e",
         "fg": "#24180f", "muted": "#74574a", "accent": "#c2502a", "border": "#ead9c6",
+        "panel": "#fcf7f1", "live": "#3c8c5a",
     },
     "dark": {
         "sky": [(0, "#09090f"), (0.34, "#141227"), (0.55, "#2b1833"), (0.67, "#5c2430"), (0.75, "#a7452a")],
@@ -75,8 +83,19 @@ THEMES = {
         "cactus": "#0a0705", "spine": "#ffa560", "bloom": "#ff6a3a",
         "alpen": "#ff4a1f", "alpen_op": 0.22, "hawk": "#1e1218", "hawk_rim": "#f08a50",
         "fg": "#f5efe6", "muted": "#b2a396", "accent": "#f08a4b", "border": "#2c2420",
+        "panel": "#0e0c11", "live": "#5cc489",
     },
 }
+
+# The intro under the scene. The no-break space keeps "Lorem LLC" on one line
+# so it can be picked out in the accent color.
+INTRO = [
+    "I\u2019m a staff software engineer in Phoenix, and I build infrastructure for AI systems: identity, "
+    "authorization, entitlements, networking, and now the tooling that coding agents run on. I also run "
+    "Lorem\u00a0LLC, a small studio that makes AI apps, agent systems, and developer tools. We make fewer "
+    "things and take our time with each one.",
+    "When I\u2019m away from the keyboard, I\u2019m usually climbing somewhere in the desert. \U0001F9D7",
+]
 
 # Ticker lines under the tagline: (name, gloss).
 TICKER = [
@@ -616,7 +635,9 @@ STYLE = """
     .r { opacity: 0; animation: cycle 21s infinite backwards; }
     @keyframes cycle { 0% { opacity: 0; } 1.7% { opacity: 1; } 12.9% { opacity: 1; } 14.6% { opacity: 0; } 100% { opacity: 0; } }
     .caret { animation: blink 1.1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }"""
+    @keyframes blink { 50% { opacity: 0; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }"""
 
 # Last in the stylesheet, so it also stills the hawk's generated keyframes.
 REDUCED = """
@@ -627,10 +648,10 @@ REDUCED = """
     }"""
 
 
-def render(t: dict) -> str:
+def scene(t: dict, scrim: bool = True) -> tuple[Svg, str]:
+    """Draw the landscape, W x H. Returns the drawing and the hawk's CSS."""
     rng = random.Random(1688)
     svg = Svg()
-    svg.defs.append(f'<clipPath id="card"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18"/></clipPath>')
 
     # Sky, the glow around the sun, and a soft wash behind the words.
     sky = svg.grad("sky", [(o, c, 1) for o, c in t["sky"]])
@@ -684,9 +705,10 @@ def render(t: dict) -> str:
     svg.add(f'<g fill="{cloud}" opacity="{t["cloud_op"]}"><g class="drift">{"".join(fast)}</g>'
             f'<g class="drift slow">{"".join(slow)}</g></g>')
 
-    scrim = svg.grad("scrim", [(0, t["scrim"], t["scrim_op"]), (0.55, t["scrim"], round(t["scrim_op"] * 0.5, 2)), (1, t["scrim"], 0)],
+    wash = svg.grad("scrim", [(0, t["scrim"], t["scrim_op"]), (0.55, t["scrim"], round(t["scrim_op"] * 0.5, 2)), (1, t["scrim"], 0)],
                      x1=0, y1=0, x2=640, y2=0, user=True)
-    svg.add(f'<rect width="640" height="330" fill="{scrim}"/>')
+    if scrim:
+        svg.add(f'<rect width="640" height="330" fill="{wash}"/>')
 
     # A red-tailed hawk lapping the sky above Bell Rock (see hawk.py). It sits
     # behind the rocks so the far side of its circuit can pass behind the rim.
@@ -842,26 +864,82 @@ def render(t: dict) -> str:
                     rim=True, ribs=True, sid="r"))
     svg.add(cholla(svg, t, 1186, on(RIGHT_TOP, 1186), 24, rng, "f"))
     svg.rise(m, 0.45)
+    return svg, hawk_css
 
+
+# ---------------------------------------------------------------- the card
+
+def wrap(text: str, size: float, width: float) -> list[str]:
+    # Wrap as if every character were half an em: the usual serifs average
+    # about 0.44, so this leaves room for a broader fallback font too.
+    return textwrap.wrap(text, int(width / (size * 0.5)), break_on_hyphens=False)
+
+
+def intro(t: dict, x: float, y: float, size: float, lead: float, width: float, gap: float) -> tuple[str, float]:
+    """Set the intro from baseline y. Returns the markup and the last baseline."""
+    out = []
+    for i, para in enumerate(INTRO):
+        if i:
+            y += lead + gap
+        fill = t["fg"] if i == 0 else t["muted"]
+        lines = []
+        for j, line in enumerate(wrap(para, size, width)):
+            line = html.escape(line, quote=False).replace(
+                "Lorem LLC", f'<tspan fill="{t["accent"]}">Lorem LLC</tspan>')
+            lines.append(f'<text x="{x}" y="{num(y + j * lead)}">{line}</text>')
+        out.append(f'<g class="serif in" font-size="{size}" fill="{fill}" style="animation-delay:{0.9 + i * 0.2:.1f}s">'
+                   + "".join(lines) + "</g>")
+        y += (len(lines) - 1) * lead
+    return "\n  ".join(out), y
+
+
+def footer(t: dict, x0: float, x1: float, y: float, size: float, role: str) -> str:
+    """The cards' status row: a live dot and what I do, then where to go."""
+    r = size * 0.27
+    return (f'<g class="mono in" font-size="{size}" letter-spacing="1.8" style="animation-delay:1.3s">'
+            f'<circle class="pulse" cx="{num(x0 + r)}" cy="{num(y - r - 0.5)}" r="{num(r)}" fill="{t["live"]}"/>'
+            f'<circle cx="{num(x0 + r)}" cy="{num(y - r - 0.5)}" r="{num(r)}" fill="{t["live"]}"/>'
+            f'<text x="{num(x0 + 2 * r + size * 0.75)}" y="{y}" fill="{t["muted"]}">{role}</text>'
+            f'<text x="{x1}" y="{y}" text-anchor="end" fill="{t["accent"]}" letter-spacing=".6">lorem.llc →</text></g>')
+
+
+def frame(t: dict, w: float, h: float, scene_h: float, art: str, defs: str, css: str, text: str) -> str:
+    desc = (f"Lorem LLC, Phoenix, Arizona. Most software is disposable. Ours is not. "
+            f"{' '.join(INTRO).replace(chr(160), ' ')} Above, sunset over the red rocks of Sedona, with saguaro, "
+            f"ocotillo and cholla in the foreground and a red-tailed hawk circling overhead.")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {num(w)} {num(h)}" width="{num(w)}" height="{num(h)}" role="img" aria-labelledby="t d">
+  <title id="t">Rembrandt Reyes</title>
+  <desc id="d">{html.escape(desc, quote=False)}</desc>
+  <style>{STYLE}
+    {css}{REDUCED}
+  </style>
+  <defs>{defs}<clipPath id="card"><rect x="1" y="1" width="{num(w - 2)}" height="{num(h - 2)}" rx="18"/></clipPath><clipPath id="scene"><rect width="{num(w)}" height="{num(scene_h)}"/></clipPath></defs>
+  <g clip-path="url(#card)">
+    <rect width="{num(w)}" height="{num(h)}" fill="{t["panel"]}"/>
+    <g clip-path="url(#scene)">
+{art}
+    </g>
+    <path d="M0 {num(scene_h)}H{num(w)}" stroke="{t["border"]}"/>
+  </g>
+  <rect x="1" y="1" width="{num(w - 2)}" height="{num(h - 2)}" rx="18" fill="none" stroke="{t["border"]}"/>
+
+  {text}
+</svg>
+"""
+
+
+def render(t: dict) -> str:
+    """The full-width card: the scene with my name over the sky, and the intro beneath."""
+    svg, css = scene(t)
+    pad = 64
+    body, last = intro(t, pad, H + 62, 23, 36, W - 2 * pad, 14)
+    fy = last + 64
     ticker = []
     for i, (name, gloss) in enumerate(TICKER):
         cls = "r r1" if i == 0 else "r"
         delay = f' style="animation-delay:{i * 3}s"' if i else ""
         ticker.append(f'    <text class="{cls}" x="88" y="256"{delay}>{name} <tspan fill="{t["muted"]}">— {gloss}</tspan></text>')
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
-  <title id="t">Rembrandt Reyes</title>
-  <desc id="d">Lorem LLC, Phoenix, Arizona. Most software is disposable. Ours is not. Sunset over the red rocks of Sedona, with saguaro, ocotillo and cholla in the foreground and a red-tailed hawk circling overhead.</desc>
-  <style>{STYLE}
-    {hawk_css}{REDUCED}
-  </style>
-  <defs>{"".join(svg.defs)}</defs>
-  <g clip-path="url(#card)">
-{chr(10).join(svg.body)}
-  </g>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="{t["border"]}"/>
-
-  <text class="mono in" x="64" y="78" font-size="13" letter-spacing="3" fill="{t["muted"]}">LOREM LLC  ·  PHOENIX, ARIZONA</text>
+    text = f"""<text class="mono in" x="64" y="78" font-size="13" letter-spacing="3" fill="{t["muted"]}">LOREM LLC  ·  PHOENIX, ARIZONA</text>
   <text class="serif in" x="62" y="154" font-size="62" fill="{t["fg"]}" style="animation-delay:.2s">Rembrandt Reyes</text>
   <text class="serif in" x="64" y="200" font-size="23" font-style="italic" fill="{t["muted"]}" style="animation-delay:.45s">Most software is disposable. Ours is not.</text>
 
@@ -869,15 +947,40 @@ def render(t: dict) -> str:
     <text class="in" x="64" y="256" fill="{t["accent"]}" style="animation-delay:.7s">›<tspan class="caret">_</tspan></text>
 {chr(10).join(ticker)}
   </g>
-</svg>
-"""
+
+  {body}
+  {footer(t, pad, W - pad, fy, 14, "STAFF SOFTWARE ENGINEER  ·  AI INFRASTRUCTURE")}"""
+    return frame(t, W, fy + 40, H, "\n".join(svg.body), "".join(svg.defs), css, text)
+
+
+NW, CROP = 600, 450  # the phone card: the scene from x 450 rightward, scaled to 600 wide
+
+
+def render_narrow(t: dict) -> str:
+    """The phone card: the sun and rocks on top, then name, tagline and intro at a size a phone can read."""
+    svg, css = scene(t, scrim=False)
+    s = NW / (W - CROP)
+    sh = H * s
+    pad = 36
+    head, name, tag = sh + 52, sh + 112, sh + 154
+    body, last = intro(t, pad, tag + 60, 26, 40, NW - 2 * pad, 16)
+    fy = last + 64
+    art = f'<g transform="scale({num(s)}) translate(-{CROP} 0)">\n' + "\n".join(svg.body) + "\n</g>"
+    text = f"""<text class="mono in" x="{pad}" y="{num(head)}" font-size="14" letter-spacing="2.4" fill="{t["muted"]}">LOREM LLC  ·  PHOENIX, ARIZONA</text>
+  <text class="serif in" x="{pad - 2}" y="{num(name)}" font-size="52" fill="{t["fg"]}" style="animation-delay:.2s">Rembrandt Reyes</text>
+  <text class="serif in" x="{pad}" y="{num(tag)}" font-size="24" font-style="italic" fill="{t["muted"]}" style="animation-delay:.45s">Most software is disposable. Ours is not.</text>
+
+  {body}
+  {footer(t, pad, NW - pad, fy, 15, "STAFF SOFTWARE ENGINEER")}"""
+    return frame(t, NW, fy + 38, sh, art, "".join(svg.defs), css, text)
 
 
 def main() -> None:
     for name, theme in THEMES.items():
-        out = ROOT / "assets" / f"hero-{name}.svg"
-        out.write_text(render(theme))
-        print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
+        for suffix, draw in (("", render), ("-narrow", render_narrow)):
+            out = ROOT / "assets" / f"hero{suffix}-{name}.svg"
+            out.write_text(draw(theme))
+            print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

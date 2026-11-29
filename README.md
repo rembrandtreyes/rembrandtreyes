@@ -1,13 +1,11 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img alt="Rembrandt Reyes. Lorem LLC, Phoenix, Arizona. Most software is disposable. Ours is not." src="assets/hero-light.svg" width="100%">
-</picture>
-
-<br>
-
-I'm a staff software engineer in Phoenix, and I build infrastructure for AI systems: identity, authorization, entitlements, networking, and now the tooling that coding agents run on. I also run **[Lorem LLC](https://lorem.llc)**, a small studio that makes AI apps, agent systems, and developer tools. We make fewer things and take our time with each one.
-
-When I'm away from the keyboard, I'm usually climbing somewhere in the desert. 🧗
+<a href="https://lorem.llc">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/hero-narrow-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img alt="Rembrandt Reyes. Lorem LLC, Phoenix, Arizona. Most software is disposable. Ours is not. I'm a staff software engineer in Phoenix, and I build infrastructure for AI systems: identity, authorization, entitlements, networking, and now the tooling that coding agents run on. I also run Lorem LLC, a small studio that makes AI apps, agent systems, and developer tools. We make fewer things and take our time with each one. When I'm away from the keyboard, I'm usually climbing somewhere in the desert." src="assets/hero-light.svg" width="100%">
+  </picture>
+</a>
 
 ## The collection
 

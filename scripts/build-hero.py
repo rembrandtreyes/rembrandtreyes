@@ -5,7 +5,8 @@ Sedona at sundown. The Mogollon Rim and a line of far mesas sit in the haze.
 Courthouse Butte, Cathedral Rock and Bell Rock stand in banded red sandstone,
 side-lit by a sun setting in the west. Juniper flats, small saguaros and Oak
 Creek run along the front, framed by dark ledges planted with saguaro,
-ocotillo and cholla. A hawk circles overhead, the ocotillo sways, and the rocks
+ocotillo and cholla. A hawk laps the sky above the rocks, flapping along the
+straights and banking through the turns, the ocotillo sways, and the rocks
 redden as the sun sinks. Light and dark share one drawing and differ only in
 palette. Randomness is seeded, so reruns produce identical files.
 
@@ -17,6 +18,8 @@ from __future__ import annotations
 import math
 import random
 from pathlib import Path
+
+from hawk import hawk_svg
 
 W, H = 1200, 400
 SUN = (700, 272)  # resting position of the sun's center
@@ -70,7 +73,7 @@ THEMES = {
         "creek_lo": "#7e3424", "creek_hi": "#ffb67c", "bank": "#0c0604",
         "near": "#0f0907", "near_top": "#1f120c", "near_lit": "#8a4322", "near_tree": "#070604",
         "cactus": "#0a0705", "spine": "#ffa560", "bloom": "#ff6a3a",
-        "alpen": "#ff4a1f", "alpen_op": 0.22, "hawk": "#120a10",
+        "alpen": "#ff4a1f", "alpen_op": 0.22, "hawk": "#1e1218", "hawk_rim": "#f08a50",
         "fg": "#f5efe6", "muted": "#b2a396", "accent": "#f08a4b", "border": "#2c2420",
     },
 }
@@ -252,11 +255,6 @@ RIGHT_TOP = [
     (900, 401), (924, 392), (950, 382), (978, 374), (984, 366), (1020, 360), (1060, 354),
     (1066, 346), (1110, 341), (1150, 338), (1176, 334), (1200, 333),
 ]
-
-# A red-tailed hawk seen from below, wings flat, tail fanned.
-HAWK = ("M0-3C1.2-3 1.6-2 1.8-1.2L5-1.6C8-2 11-1.6 13-.4L12.4.2 13 .6 11.8.8C9 1.6 5 1.6 2 1.6"
-        "L2.6 4.4C1.6 5.2-1.6 5.2-2.6 4.4L-2 1.6C-5 1.6-9 1.6-11.8.8L-13 .6-12.4.2-13-.4"
-        "C-11-1.6-8-2-5-1.6L-1.8-1.2C-1.6-2-1.2-3 0-3Z")
 
 CLOUDS = [  # cx, cy, width, height
     (1120, 58, 300, 10), (1010, 94, 360, 13), (1160, 120, 200, 7), (830, 110, 280, 10),
@@ -611,12 +609,6 @@ STYLE = """
     @keyframes warm { from { opacity: .62; } to { opacity: 1; } }
     .sway { animation: sway 4.8s ease-in-out infinite alternate; }
     @keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.8deg); } }
-    .hawk-x { animation: hawkx 13s ease-in-out infinite alternate; }
-    @keyframes hawkx { from { transform: translateX(-64px); } to { transform: translateX(64px); } }
-    .hawk-y { animation: hawky 13s ease-in-out -6.5s infinite alternate; }
-    @keyframes hawky { from { transform: translateY(-11px); } to { transform: translateY(11px); } }
-    .hawk { transform-box: fill-box; transform-origin: center; animation: bank 13s ease-in-out infinite alternate; }
-    @keyframes bank { 0% { transform: rotate(-8deg) scaleX(.82); } 50% { transform: none; } 100% { transform: rotate(8deg) scaleX(.82); } }
     .meteor { opacity: 0; animation: meteor 12s linear 4s infinite; }
     @keyframes meteor { 0%, 88% { opacity: 0; transform: none; } 90% { opacity: 1; } 95%, 100% { opacity: 0; transform: translate(-130px, 48px); } }
     .rise { animation: rise 1.6s cubic-bezier(.2,.7,.2,1) backwards; }
@@ -624,7 +616,10 @@ STYLE = """
     .r { opacity: 0; animation: cycle 21s infinite backwards; }
     @keyframes cycle { 0% { opacity: 0; } 1.7% { opacity: 1; } 12.9% { opacity: 1; } 14.6% { opacity: 0; } 100% { opacity: 0; } }
     .caret { animation: blink 1.1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes blink { 50% { opacity: 0; } }"""
+
+# Last in the stylesheet, so it also stills the hawk's generated keyframes.
+REDUCED = """
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
       .in, .r1 { opacity: 1; }
@@ -693,9 +688,11 @@ def render(t: dict) -> str:
                      x1=0, y1=0, x2=640, y2=0, user=True)
     svg.add(f'<rect width="640" height="330" fill="{scrim}"/>')
 
-    # A red-tailed hawk circling above Bell Rock, banking at each end of its loop.
-    svg.add(f'<g transform="translate(860 160) scale(1.2)"><g class="hawk-x"><g class="hawk-y">'
-            f'<path class="hawk" d="{HAWK}" fill="{t["hawk"]}"/></g></g></g>')
+    # A red-tailed hawk lapping the sky above Bell Rock (see hawk.py). It sits
+    # behind the rocks so the far side of its circuit can pass behind the rim.
+    hawk_defs, hawk, hawk_css = hawk_svg(t["hawk"], t.get("hawk_rim"))
+    svg.defs.append(hawk_defs)
+    svg.add(hawk)
 
     # Distant layers, each catching a little of the light along its top.
     m = svg.mark()
@@ -854,8 +851,9 @@ def render(t: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
   <title id="t">Rembrandt Reyes</title>
-  <desc id="d">Lorem LLC, Phoenix, Arizona. Most software is disposable. Ours is not. Sunset over the red rocks of Sedona, with saguaro, ocotillo and cholla in the foreground and a hawk circling overhead.</desc>
+  <desc id="d">Lorem LLC, Phoenix, Arizona. Most software is disposable. Ours is not. Sunset over the red rocks of Sedona, with saguaro, ocotillo and cholla in the foreground and a red-tailed hawk circling overhead.</desc>
   <style>{STYLE}
+    {hawk_css}{REDUCED}
   </style>
   <defs>{"".join(svg.defs)}</defs>
   <g clip-path="url(#card)">

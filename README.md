@@ -35,9 +35,9 @@
 
 <!-- RECENT:START -->
 <p align="center">
-  <a href="https://github.com/rembrandtreyes/senna"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/1-dark.svg"><img alt="senna, today: 18 pushes, opened 5 PRs." src="assets/lately/1-light.svg" width="272"></picture></a>
-  <a href="https://github.com/rembrandtreyes/ariadne"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/2-dark.svg"><img alt="ariadne, today: 18 pushes." src="assets/lately/2-light.svg" width="272"></picture></a>
-  <a href="https://github.com/rembrandtreyes/tell-sama"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/3-dark.svg"><img alt="tell-sama, 13 days ago: 1 push, opened 1 PR." src="assets/lately/3-light.svg" width="272"></picture></a>
+  <a href="https://github.com/rembrandtreyes/ariadne"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/1-dark.svg"><img alt="ariadne, yesterday: 37 pushes, opened 2 PRs." src="assets/lately/1-light.svg" width="272"></picture></a>
+  <a href="https://github.com/rembrandtreyes/senna"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/2-dark.svg"><img alt="senna, 2 days ago: 22 pushes, opened 4 PRs." src="assets/lately/2-light.svg" width="272"></picture></a>
+  <a href="https://github.com/rembrandtreyes/tell-sama"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/3-dark.svg"><img alt="tell-sama, 15 days ago: 1 push, opened 1 PR." src="assets/lately/3-light.svg" width="272"></picture></a>
 </p>
 <!-- RECENT:END -->
 

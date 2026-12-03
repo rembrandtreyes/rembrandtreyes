@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 168" width="340" height="168" role="img" aria-labelledby="t">
-  <title id="t">tell-sama, 15 days ago: 1 push, opened 1 PR. Written in Shell. Active on 0 of the last 14 days.</title>
+  <title id="t">tell-sama, 16 days ago: 1 push, opened 1 PR. Written in Shell. Active on 0 of the last 14 days.</title>
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
@@ -14,7 +14,7 @@
   <rect x="1" y="1" width="338" height="166" rx="16" fill="#0e0c11" stroke="#2c2420"/>
   <g class="mono" font-size="11" letter-spacing="1.4" fill="#b2a396">
     <circle cx="27.5" cy="26.5" r="3.5" fill="#b2a396"/>
-    <text x="37" y="30">15 DAYS AGO</text>
+    <text x="37" y="30">16 DAYS AGO</text>
     <circle cx="266.5" cy="26.5" r="3.5" fill="#89e051"/><text x="316" y="30" text-anchor="end">SHELL</text>
   </g>
   <text class="serif" x="23" y="66" font-size="25" fill="#f5efe6">tell-sama</text>

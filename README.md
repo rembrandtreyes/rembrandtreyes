@@ -35,8 +35,8 @@
 
 <!-- RECENT:START -->
 <p align="center">
-  <a href="https://github.com/rembrandtreyes/ariadne"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/1-dark.svg"><img alt="ariadne, 4 days ago: 57 pushes, opened 4 PRs." src="assets/lately/1-light.svg" width="272"></picture></a>
-  <a href="https://github.com/rembrandtreyes/senna"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/2-dark.svg"><img alt="senna, 5 days ago: 20 pushes, opened 4 PRs." src="assets/lately/2-light.svg" width="272"></picture></a>
+  <a href="https://github.com/rembrandtreyes/ariadne"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/1-dark.svg"><img alt="ariadne, 5 days ago: 57 pushes, opened 4 PRs." src="assets/lately/1-light.svg" width="272"></picture></a>
+  <a href="https://github.com/rembrandtreyes/senna"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lately/2-dark.svg"><img alt="senna, 6 days ago: 20 pushes, opened 4 PRs." src="assets/lately/2-light.svg" width="272"></picture></a>
 </p>
 <!-- RECENT:END -->
 
